@@ -1,0 +1,1 @@
+{"level": "A", "margins_exact": {"A4": "3/2", "C5": "6", "D5+": "5", "D5-": "7", "F20_0": "6", "F20_2": "4"}, "message": "Exact polynomial identities and rational PSD checks passed; real rank <= 2 only. built-in records fallback", "milestone": "L4", "records_version": "ea0477310eac", "score": 100.0, "valid": true}

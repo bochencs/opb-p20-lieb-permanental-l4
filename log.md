@@ -1,0 +1,9 @@
+# Construction and verification log
+
+1. Used the supplied problem statement and checker specification. All six frozen values are 0, with baseline −1 and exact match tolerance 0. No external certificate data or literature was used.
+2. Explored a rotation-symmetric Fourier representation. Rather than requiring a lift with a variable first vector, fixed that vector and worked directly in the squarefree basis. Simultaneous sign reversal separates even and odd degrees. Starting at zero preserves this symmetry under both projections.
+3. Prototyped with NumPy and reproduced the search with a standard-library Jacobi eigensolver. For state X, let Q be its affine projection: add the coefficient discrepancy divided by the number of ordered pairs to every entry in each coefficient class. Update X by adding the spectral projection of 2Q−X onto eigenvalues at least 0.01, minus Q. The floor is a search heuristic only, not a requirement on the final matrices.
+4. Used 100, 30, 30, 10, 30 and 20 updates in table order. Rounded the next affine projection to half-integers for singular A4 and multiples of 1/10000 otherwise. Reapplied the coefficient correction over the rationals. Checked all coefficients and Schur pivots exactly.
+5. Two independent executions of the generator produced byte-identical 11,224-byte files. The unmodified checker returned identical verdicts using built-in records version `ea0477310eac`. Checker SHA-256: `9fed5beab6180671a4eeb438227c2d927bcbb136d6572839f7c144aea6d6c24e`.
+
+The sole submission file has a `proofs` array with six distinct `case`, `margin`, `gram` records. Matrices include both triangles (8 by 8 or 16 by 16). The checker requires canonical rational strings of at most 82 characters and 128 bits each for numerator magnitude and denominator, no duplicate keys, and a regular nonsymlink UTF-8 file of at most 262,144 bytes. Its separate optional records file is limited to 32,768 bytes and is not submission input.
